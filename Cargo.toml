@@ -73,3 +73,10 @@ panic = "abort"
 # dependencies that require `unwind` panic strategy.
 [profile.test]
 panic = "unwind"
+
+# **xpkg 的 cdylib 用这个 profile** —— `panic = "unwind"` 是必须的：
+# release 是 `panic = "abort"`，而 FFI 边界上 Rust 一 panic 就是 **abort 整个
+# 宿主进程**（sqlite / python / bash 一起死）⇒ 边界上要能 catch_unwind。
+[profile.release-capi]
+inherits = "release"
+panic = "unwind"

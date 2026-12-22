@@ -34,6 +34,10 @@ pub mod wasm;
 #[cfg(feature = "python")]
 pub mod python;
 
+/// **C ABI** —— 给 xpkg 的 core（C）用。
+/// 不用 feature 门控：xpkg 的 cdylib 就是这个 crate 的 cdylib。
+pub mod capi;
+
 pub use detect::{detect_bytes, detect_text, Detection};
 pub use dict::Dict;
 pub use engine::{Config, Converter, NgramMode, Region};
